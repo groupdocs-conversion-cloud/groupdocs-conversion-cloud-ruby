@@ -34,17 +34,22 @@ module GroupDocsConversionCloud
     # The format of input file, (\"docx\", for example). This field must be filled with correct input file format when using ConvertDirect method, which accept input file as binary stream, and, because of that, API can correctly handle LoadOptions. In regular conversion, the input file format taken from the input file name and this field ignored.
     attr_accessor :format
 
+    # If true, external resources referenced by the document are not loaded. Local files are never loaded, and remote resources only from public addresses. Default: true
+    attr_accessor :skip_external_resources
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
-        :'format' => :'Format'
+        :'format' => :'Format',
+        :'skip_external_resources' => :'SkipExternalResources'
       }
     end
 
     # Attribute type mapping.
     def self.swagger_types
       {
-        :'format' => :'String'
+        :'format' => :'String',
+        :'skip_external_resources' => :'BOOLEAN'
       }
     end
 
@@ -60,18 +65,27 @@ module GroupDocsConversionCloud
         self.format = attributes[:'Format']
       end
 
+      if attributes.key?(:'SkipExternalResources')
+        self.skip_external_resources = attributes[:'SkipExternalResources']
+      end
+
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
     # @return Array for valid properies with the reasons
     def list_invalid_properties
       invalid_properties = []
+      if @skip_external_resources.nil?
+        invalid_properties.push("invalid value for 'skip_external_resources', skip_external_resources cannot be nil.")
+      end
+
       return invalid_properties
     end
 
     # Check to see if the all the properties in the model are valid
     # @return true if the model is valid
     def valid?
+      return false if @skip_external_resources.nil?
       return true
     end
 
@@ -80,7 +94,8 @@ module GroupDocsConversionCloud
     def ==(other)
       return true if self.equal?(other)
       self.class == other.class &&
-          format == other.format
+          format == other.format &&
+          skip_external_resources == other.skip_external_resources
     end
 
     # @see the `==` method
@@ -92,7 +107,7 @@ module GroupDocsConversionCloud
     # Calculates hash code according to all attributes.
     # @return [Fixnum] Hash code
     def hash
-      [format].hash
+      [format, skip_external_resources].hash
     end
 
     # Downcases first letter.

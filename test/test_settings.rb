@@ -27,12 +27,19 @@
 
 module GroupDocsConversionCloud
     class TestSettings
+        # Returns value of the environment variable if it is set and not empty, default value otherwise.
+        def self.setting(name, default)
+            value = ENV[name]
+            value.nil? || value.empty? ? default : value
+        end
+
         #
         # Get your APP_SID and APP_KEY at https://dashboard.groupdocs.cloud/ (free
         # registration is required)
+        # Values can be overridden with TEST_APP_SID, TEST_APP_KEY and TEST_API_BASE_URL environment variables.
         #
-        APP_SID = "XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX"
-        APP_KEY = "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX";
-        API_BASE_URL = "https://api.groupdocs.cloud"
+        APP_SID = setting("TEST_APP_SID", "XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX")
+        APP_KEY = setting("TEST_APP_KEY", "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX")
+        API_BASE_URL = setting("TEST_API_BASE_URL", "https://api.groupdocs.cloud")
     end
 end

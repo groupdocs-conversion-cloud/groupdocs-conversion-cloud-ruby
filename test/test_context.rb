@@ -64,8 +64,9 @@ module GroupDocsConversionCloud
         @folder_api.delete_folder request
       end
 
+      # Resolves test files relative to this file, so tests do not depend on the working directory
       def get_test_path
-        "test/test_files/"
+        File.join(__dir__, "test_files") + "/"
       end
 
       def upload_test_files

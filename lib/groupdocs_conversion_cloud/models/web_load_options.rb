@@ -43,7 +43,7 @@ module GroupDocsConversionCloud
     # Get or sets the encoding to be used when loading the web document. If the property is null the encoding will be determined from document character set attribute
     attr_accessor :encoding
 
-    # If true all external resource will not be loading
+    # If true, external resources (remote URLs) referenced by the document are not loaded. Default: true in GroupDocs Cloud, false in the self-hosted service. Local files are never loaded, and remote resources only from public addresses.
     attr_accessor :skip_external_resources
 
     # Use pdf for the conversion. Default: false

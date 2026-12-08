@@ -58,7 +58,7 @@ module GroupDocsConversionCloud
     # Specifies the zoom level in percentage. Default is 100. Default zoom is supported till Microsoft Word 2010. Starting from Microsoft Word 2013 default zoom is no longer set to document, instead it appears to use the zoom factor of the last document that was opened.
     attr_accessor :zoom
 
-    # Recognition mode when converting from pdf
+    # Recognition mode when converting from PDF, including web documents loaded with UsePdf. Textbox keeps the original look and graphics; Flow produces a more editable document. If omitted, Textbox is used, but a request without any ConvertOptions uses Flow. Set it explicitly to get the same result either way.
     attr_accessor :pdf_recognition_mode
 
     # Page size
@@ -69,6 +69,9 @@ module GroupDocsConversionCloud
 
     # RTF specific convert options
     attr_accessor :rtf_options
+
+    # Markdown specific convert options
+    attr_accessor :markdown_options
     class EnumAttributeValidator
       attr_reader :datatype
       attr_reader :allowable_values
@@ -106,7 +109,8 @@ module GroupDocsConversionCloud
         :'pdf_recognition_mode' => :'PdfRecognitionMode',
         :'page_size' => :'PageSize',
         :'page_orientation' => :'PageOrientation',
-        :'rtf_options' => :'RtfOptions'
+        :'rtf_options' => :'RtfOptions',
+        :'markdown_options' => :'MarkdownOptions'
       }
     end
 
@@ -125,7 +129,8 @@ module GroupDocsConversionCloud
         :'pdf_recognition_mode' => :'String',
         :'page_size' => :'String',
         :'page_orientation' => :'String',
-        :'rtf_options' => :'RtfConvertOptions'
+        :'rtf_options' => :'RtfConvertOptions',
+        :'markdown_options' => :'MarkdownConvertOptions'
       }
     end
 
@@ -189,6 +194,10 @@ module GroupDocsConversionCloud
 
       if attributes.key?(:'RtfOptions')
         self.rtf_options = attributes[:'RtfOptions']
+      end
+
+      if attributes.key?(:'MarkdownOptions')
+        self.markdown_options = attributes[:'MarkdownOptions']
       end
 
     end
@@ -316,7 +325,8 @@ module GroupDocsConversionCloud
           pdf_recognition_mode == other.pdf_recognition_mode &&
           page_size == other.page_size &&
           page_orientation == other.page_orientation &&
-          rtf_options == other.rtf_options
+          rtf_options == other.rtf_options &&
+          markdown_options == other.markdown_options
     end
 
     # @see the `==` method
@@ -328,7 +338,7 @@ module GroupDocsConversionCloud
     # Calculates hash code according to all attributes.
     # @return [Fixnum] Hash code
     def hash
-      [from_page, pages_count, pages, watermark_options, width, height, dpi, password, zoom, pdf_recognition_mode, page_size, page_orientation, rtf_options].hash
+      [from_page, pages_count, pages, watermark_options, width, height, dpi, password, zoom, pdf_recognition_mode, page_size, page_orientation, rtf_options, markdown_options].hash
     end
 
     # Downcases first letter.

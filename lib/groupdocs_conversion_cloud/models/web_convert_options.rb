@@ -55,6 +55,9 @@ module GroupDocsConversionCloud
     # Specifies the zoom level in percentage. Default is 100.
     attr_accessor :zoom
 
+    # Converts a presentation into a single self-contained HTML slideshow with slide transitions and animations, instead of a static page. Applies only to presentation sources and is ignored for every other conversion. The page loads its two slideshow scripts from a CDN. Cannot be combined with UsePdf, MHT/MHTML targets, a watermark or a Zoom other than 100. Default: false
+    attr_accessor :slide_show
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -65,7 +68,8 @@ module GroupDocsConversionCloud
         :'use_pdf' => :'UsePdf',
         :'fixed_layout' => :'FixedLayout',
         :'fixed_layout_show_borders' => :'FixedLayoutShowBorders',
-        :'zoom' => :'Zoom'
+        :'zoom' => :'Zoom',
+        :'slide_show' => :'SlideShow'
       }
     end
 
@@ -79,7 +83,8 @@ module GroupDocsConversionCloud
         :'use_pdf' => :'BOOLEAN',
         :'fixed_layout' => :'BOOLEAN',
         :'fixed_layout_show_borders' => :'BOOLEAN',
-        :'zoom' => :'Integer'
+        :'zoom' => :'Integer',
+        :'slide_show' => :'BOOLEAN'
       }
     end
 
@@ -125,6 +130,10 @@ module GroupDocsConversionCloud
         self.zoom = attributes[:'Zoom']
       end
 
+      if attributes.key?(:'SlideShow')
+        self.slide_show = attributes[:'SlideShow']
+      end
+
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -155,6 +164,10 @@ module GroupDocsConversionCloud
         invalid_properties.push("invalid value for 'zoom', zoom cannot be nil.")
       end
 
+      if @slide_show.nil?
+        invalid_properties.push("invalid value for 'slide_show', slide_show cannot be nil.")
+      end
+
       return invalid_properties
     end
 
@@ -167,6 +180,7 @@ module GroupDocsConversionCloud
       return false if @fixed_layout.nil?
       return false if @fixed_layout_show_borders.nil?
       return false if @zoom.nil?
+      return false if @slide_show.nil?
       return true
     end
 
@@ -182,7 +196,8 @@ module GroupDocsConversionCloud
           use_pdf == other.use_pdf &&
           fixed_layout == other.fixed_layout &&
           fixed_layout_show_borders == other.fixed_layout_show_borders &&
-          zoom == other.zoom
+          zoom == other.zoom &&
+          slide_show == other.slide_show
     end
 
     # @see the `==` method
@@ -194,7 +209,7 @@ module GroupDocsConversionCloud
     # Calculates hash code according to all attributes.
     # @return [Fixnum] Hash code
     def hash
-      [from_page, pages_count, pages, watermark_options, use_pdf, fixed_layout, fixed_layout_show_borders, zoom].hash
+      [from_page, pages_count, pages, watermark_options, use_pdf, fixed_layout, fixed_layout_show_borders, zoom, slide_show].hash
     end
 
     # Downcases first letter.

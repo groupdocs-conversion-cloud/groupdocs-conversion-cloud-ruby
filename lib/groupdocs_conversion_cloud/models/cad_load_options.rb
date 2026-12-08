@@ -37,6 +37,9 @@ module GroupDocsConversionCloud
     # Render specific CAD layouts
     attr_accessor :layout_names
 
+    # Which drawing spaces are converted: Both (default), Model or Layouts. Ignored when LayoutNames is set. A scope that selects none of the drawing's sheets fails the request.
+    attr_accessor :layout_scope
+
     # A type of drawing.
     attr_accessor :draw_type
 
@@ -72,6 +75,7 @@ module GroupDocsConversionCloud
       {
         :'format' => :'Format',
         :'layout_names' => :'LayoutNames',
+        :'layout_scope' => :'LayoutScope',
         :'draw_type' => :'DrawType',
         :'draw_color' => :'DrawColor',
         :'background_color' => :'BackgroundColor'
@@ -83,6 +87,7 @@ module GroupDocsConversionCloud
       {
         :'format' => :'String',
         :'layout_names' => :'Array<String>',
+        :'layout_scope' => :'String',
         :'draw_type' => :'String',
         :'draw_color' => :'String',
         :'background_color' => :'String'
@@ -107,6 +112,10 @@ module GroupDocsConversionCloud
         end
       end
 
+      if attributes.key?(:'LayoutScope')
+        self.layout_scope = attributes[:'LayoutScope']
+      end
+
       if attributes.key?(:'DrawType')
         self.draw_type = attributes[:'DrawType']
       end
@@ -125,6 +134,10 @@ module GroupDocsConversionCloud
     # @return Array for valid properies with the reasons
     def list_invalid_properties
       invalid_properties = []
+      if @layout_scope.nil?
+        invalid_properties.push("invalid value for 'layout_scope', layout_scope cannot be nil.")
+      end
+
       if @draw_type.nil?
         invalid_properties.push("invalid value for 'draw_type', draw_type cannot be nil.")
       end
@@ -135,10 +148,27 @@ module GroupDocsConversionCloud
     # Check to see if the all the properties in the model are valid
     # @return true if the model is valid
     def valid?
+      return false if @layout_scope.nil?
+      layout_scope_validator = EnumAttributeValidator.new('String', ["Both", "Model", "Layouts"])
+      return false unless layout_scope_validator.valid?(@layout_scope)
       return false if @draw_type.nil?
       draw_type_validator = EnumAttributeValidator.new('String', ["UseDrawColor", "UseObjectColor"])
       return false unless draw_type_validator.valid?(@draw_type)
       return true
+    end
+
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] layout_scope Object to be assigned
+    def layout_scope=(layout_scope)
+      validator = EnumAttributeValidator.new('String', ["Both", "Model", "Layouts"])
+      if layout_scope.to_i == 0
+        unless validator.valid?(layout_scope)
+          raise ArgumentError, "invalid value for 'layout_scope', must be one of #{validator.allowable_values}."
+        end
+        @layout_scope = layout_scope
+      else
+        @layout_scope = validator.allowable_values[layout_scope.to_i]
+      end
     end
 
     # Custom attribute writer method checking allowed values (enum).
@@ -162,6 +192,7 @@ module GroupDocsConversionCloud
       self.class == other.class &&
           format == other.format &&
           layout_names == other.layout_names &&
+          layout_scope == other.layout_scope &&
           draw_type == other.draw_type &&
           draw_color == other.draw_color &&
           background_color == other.background_color
@@ -176,7 +207,7 @@ module GroupDocsConversionCloud
     # Calculates hash code according to all attributes.
     # @return [Fixnum] Hash code
     def hash
-      [format, layout_names, draw_type, draw_color, background_color].hash
+      [format, layout_names, layout_scope, draw_type, draw_color, background_color].hash
     end
 
     # Downcases first letter.

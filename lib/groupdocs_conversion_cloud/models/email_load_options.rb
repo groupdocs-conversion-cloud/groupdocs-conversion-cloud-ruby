@@ -74,6 +74,33 @@ module GroupDocsConversionCloud
     # List of font substitutes.
     attr_accessor :font_substitutes
 
+    # When converting an EML, EMLX or MSG message to PDF, merges the message body and its attachments into one PDF with a bookmark per part. Attachments that cannot be converted to PDF are skipped. Only PDF is supported as the target format when enabled. Default: false
+    attr_accessor :merge_attachments
+
+    # Specifies the page layout of the message body. ScaleToPageWidth shrinks wide content, such as wide tables, to fit the page instead of clipping it. Default: None
+    attr_accessor :page_layout
+    class EnumAttributeValidator
+      attr_reader :datatype
+      attr_reader :allowable_values
+
+      def initialize(datatype, allowable_values)
+        @allowable_values = allowable_values.map do |value|
+          case datatype.to_s
+          when /Integer/i
+            value.to_i
+          when /Float/i
+            value.to_f
+          else
+            value
+          end
+        end
+      end
+
+      def valid?(value)
+        !value || allowable_values.include?(value)
+      end
+    end
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -91,7 +118,9 @@ module GroupDocsConversionCloud
         :'display_from_email_address' => :'DisplayFromEmailAddress',
         :'display_header' => :'DisplayHeader',
         :'default_font' => :'DefaultFont',
-        :'font_substitutes' => :'FontSubstitutes'
+        :'font_substitutes' => :'FontSubstitutes',
+        :'merge_attachments' => :'MergeAttachments',
+        :'page_layout' => :'PageLayout'
       }
     end
 
@@ -112,7 +141,9 @@ module GroupDocsConversionCloud
         :'display_from_email_address' => :'BOOLEAN',
         :'display_header' => :'BOOLEAN',
         :'default_font' => :'String',
-        :'font_substitutes' => :'Hash<String, String>'
+        :'font_substitutes' => :'Hash<String, String>',
+        :'merge_attachments' => :'BOOLEAN',
+        :'page_layout' => :'String'
       }
     end
 
@@ -188,6 +219,14 @@ module GroupDocsConversionCloud
         end
       end
 
+      if attributes.key?(:'MergeAttachments')
+        self.merge_attachments = attributes[:'MergeAttachments']
+      end
+
+      if attributes.key?(:'PageLayout')
+        self.page_layout = attributes[:'PageLayout']
+      end
+
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -234,6 +273,14 @@ module GroupDocsConversionCloud
         invalid_properties.push("invalid value for 'display_header', display_header cannot be nil.")
       end
 
+      if @merge_attachments.nil?
+        invalid_properties.push("invalid value for 'merge_attachments', merge_attachments cannot be nil.")
+      end
+
+      if @page_layout.nil?
+        invalid_properties.push("invalid value for 'page_layout', page_layout cannot be nil.")
+      end
+
       return invalid_properties
     end
 
@@ -250,7 +297,25 @@ module GroupDocsConversionCloud
       return false if @display_to_email_address.nil?
       return false if @display_from_email_address.nil?
       return false if @display_header.nil?
+      return false if @merge_attachments.nil?
+      return false if @page_layout.nil?
+      page_layout_validator = EnumAttributeValidator.new('String', ["None", "ScaleToPageWidth", "ScaleToPageHeight"])
+      return false unless page_layout_validator.valid?(@page_layout)
       return true
+    end
+
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] page_layout Object to be assigned
+    def page_layout=(page_layout)
+      validator = EnumAttributeValidator.new('String', ["None", "ScaleToPageWidth", "ScaleToPageHeight"])
+      if page_layout.to_i == 0
+        unless validator.valid?(page_layout)
+          raise ArgumentError, "invalid value for 'page_layout', must be one of #{validator.allowable_values}."
+        end
+        @page_layout = page_layout
+      else
+        @page_layout = validator.allowable_values[page_layout.to_i]
+      end
     end
 
     # Checks equality by comparing each attribute.
@@ -272,7 +337,9 @@ module GroupDocsConversionCloud
           display_from_email_address == other.display_from_email_address &&
           display_header == other.display_header &&
           default_font == other.default_font &&
-          font_substitutes == other.font_substitutes
+          font_substitutes == other.font_substitutes &&
+          merge_attachments == other.merge_attachments &&
+          page_layout == other.page_layout
     end
 
     # @see the `==` method
@@ -284,7 +351,7 @@ module GroupDocsConversionCloud
     # Calculates hash code according to all attributes.
     # @return [Fixnum] Hash code
     def hash
-      [format, preserve_original_date, field_labels, time_zone_offset, display_sent, display_subject, display_attachments, display_email_addresses, display_bcc_email_address, display_cc_email_address, display_to_email_address, display_from_email_address, display_header, default_font, font_substitutes].hash
+      [format, preserve_original_date, field_labels, time_zone_offset, display_sent, display_subject, display_attachments, display_email_addresses, display_bcc_email_address, display_cc_email_address, display_to_email_address, display_from_email_address, display_header, default_font, font_substitutes, merge_attachments, page_layout].hash
     end
 
     # Downcases first letter.

@@ -37,7 +37,7 @@ module GroupDocsConversionCloud
     # Folder which to be processed Default is Inbox
     attr_accessor :folder
 
-    # Controls how many levels in depth to perform conversion
+    # How many levels of contained documents are converted: 1 converts the messages in the folder, 2 also their attachments, and so on. 0 (the default) uses the engine default, 3. A negative value converts no contained document.
     attr_accessor :depth
 
     # Attribute mapping from ruby-style variable name to JSON key.
